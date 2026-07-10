@@ -1,0 +1,2 @@
+allowBuilds:
+  '@ar.io/solana-contracts': true
