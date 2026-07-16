@@ -102,12 +102,20 @@ export function WalletProvider({ children }) {
 
   // --- Ethereum (MetaMask) ---
   const connectEthereum = useCallback(async () => {
-    if (!window.ethereum) {
+    let ethProvider = window.ethereum
+
+    // Handle multiple injected providers (e.g., when Phantom or Brave hijack window.ethereum)
+    if (ethProvider && ethProvider.providers) {
+      const mm = ethProvider.providers.find(p => p.isMetaMask)
+      if (mm) ethProvider = mm
+    }
+
+    if (!ethProvider || (ethProvider.isPhantom && !ethProvider.isMetaMask)) {
       throw new Error('MetaMask not detected. Please install the MetaMask browser extension.')
     }
 
     const { BrowserProvider } = await import('ethers')
-    const provider = new BrowserProvider(window.ethereum)
+    const provider = new BrowserProvider(ethProvider)
     const accounts = await provider.send('eth_requestAccounts', [])
 
     if (!accounts || accounts.length === 0) {

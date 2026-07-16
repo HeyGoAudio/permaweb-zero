@@ -28,7 +28,12 @@ const WALLET_OPTIONS = [
     chain: 'Ethereum',
     icon: MetaMaskIcon,
     installUrl: 'https://metamask.io',
-    detect: () => !!window.ethereum,
+    detect: () => {
+      if (!window.ethereum) return false
+      if (window.ethereum.isMetaMask) return true
+      if (window.ethereum.providers?.some(p => p.isMetaMask)) return true
+      return false
+    },
   },
 ]
 

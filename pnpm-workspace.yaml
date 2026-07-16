@@ -1,2 +1,7 @@
 allowBuilds:
   '@ar.io/solana-contracts': true
+  bigint-buffer: true
+  bufferutil: true
+  keccak: true
+  secp256k1: true
+  utf-8-validate: true

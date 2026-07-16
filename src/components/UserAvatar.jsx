@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect } from 'react'
 import { useWallet } from '../context/WalletContext'
+import { useTurbo } from '../context/useTurbo'
 
 export default function UserAvatar() {
   const { wallet, disconnect, getChainLabel } = useWallet()
+  const { turboBalance, arBalance, formatWinc, winstonToAr, refreshBalances } = useTurbo()
   const [open, setOpen] = useState(false)
   const menuRef = useRef(null)
 
@@ -65,6 +67,47 @@ export default function UserAvatar() {
             <span className="user-dropdown-address" title={wallet.address}>
               {wallet.displayName}
             </span>
+          </div>
+
+          <div className="user-dropdown-divider" />
+
+          {/* Balances */}
+          <div className="user-dropdown-balances">
+            <div className="user-dropdown-balance-row">
+              <div className="balance-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v12M6 12h12" />
+                </svg>
+                AR Token
+              </div>
+              <span className="balance-value">
+                {arBalance !== null ? `${winstonToAr(arBalance)} AR` : '—'}
+              </span>
+            </div>
+            <div className="user-dropdown-balance-row">
+              <div className="balance-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+                Turbo Credits
+              </div>
+              <span className="balance-value">
+                {turboBalance !== null ? formatWinc(turboBalance) : '—'}
+              </span>
+            </div>
+            <button
+              className="balance-refresh-btn"
+              onClick={refreshBalances}
+              title="Refresh balances"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+              </svg>
+              Refresh
+            </button>
           </div>
 
           <div className="user-dropdown-divider" />

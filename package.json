@@ -11,10 +11,12 @@
   },
   "dependencies": {
     "@ar.io/sdk": "^4.0.3",
+    "@ardrive/turbo-sdk": "^1.42.0",
     "arweave": "^1.15.7",
     "ethers": "^6.17.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "vite-plugin-node-polyfills": "^0.28.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.2",

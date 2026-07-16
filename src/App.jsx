@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { WalletProvider, useWallet } from './context/WalletContext'
 import ConnectWalletModal from './components/ConnectWalletModal'
 import UserAvatar from './components/UserAvatar'
+import ArweaveStorage from './components/ArweaveStorage'
 
 function AppContent() {
   const { isConnected } = useWallet()
@@ -51,7 +52,21 @@ function AppContent() {
 
       {/* Main content area */}
       <main className="app-main">
-        {/* Future content goes here */}
+        {isConnected ? (
+          <ArweaveStorage />
+        ) : (
+          <div className="flex flex-col items-center justify-center min-h-[40vh] text-white/50 text-center px-4">
+            <div className="w-16 h-16 mb-6 rounded-full bg-gradient-to-tr from-purple-500/20 to-indigo-500/20 flex items-center justify-center border border-white/10">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-purple-400">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-bold mb-4 text-white/90">Welcome to Permaweb Zero</h2>
+            <p className="max-w-md text-white/60">Connect your wallet to start uploading data to the Arweave permaweb seamlessly using the Turbo SDK.</p>
+          </div>
+        )}
       </main>
 
       <ConnectWalletModal
@@ -71,3 +86,4 @@ function App() {
 }
 
 export default App
+
